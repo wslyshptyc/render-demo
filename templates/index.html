@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}首頁 - 簡易部落格{% endblock %}
+
+{% block content %}
+  <h2>文章列表</h2>
+  <p><a href="{{ url_for('new_post') }}"><button>新增文章</button></a></p>
+  {% if posts|length == 0 %}
+    <p>目前沒有文章。</p>
+  {% else %}
+    {% for post in posts %}
+      <div class="post">
+        <h3><a href="{{ url_for('show_post', post_id=post.id) }}">{{ post.title }}</a></h3>
+        <small>作者：{{ post.author }}</small>
+        <p>{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</p>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endblock %}
